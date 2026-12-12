@@ -744,7 +744,7 @@ by clicking is a smaller lie than a wrong statement about the product.
 
 ## The demo vessel is a viewpoint, not a boat
 
-The capture runs from a fixed position in the approaches to Bergen. Without
+The capture runs from a fixed position in the approaches to Sitka. Without
 one, `aurora.probability` and `drap.highest_affected_frequency` have nowhere
 to be computed, and the HF band strip — which #199 names as a success
 criterion — is permanently blank. A demo whose headline surface reads
