@@ -14,7 +14,7 @@
 // through the same on-disk cache the plugin itself writes.
 //
 // The vessel is a chosen viewpoint, not a real boat: the capture runs with a
-// fixed position in the approaches to Bergen (DEMO_POSITION below). Every
+// fixed position in the approaches to Sitka (DEMO_POSITION below). Every
 // value this plugin publishes at the vessel -- the aurora probability, the
 // D-RAP absorption cutoff the HF band strip is drawn from -- needs somewhere
 // to be, and a demo whose headline surface reads "awaiting position" forever
