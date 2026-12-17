@@ -451,8 +451,10 @@ export default function (app: any): Plugin {
     //
     // Mounted via signalKApiRoutes, not registerWithRouter: the server
     // hardcodes the whole /plugins/* prefix to admin-only
-    // (tokensecurity.js's adminAuthenticationMiddleware, unconditional, no
-    // per-route override available), which would make this data-serving GET
+    // (tokensecurity.js's adminAuthenticationMiddleware; servers before
+    // 2.38.0 have no per-route override, and from 2.38.0 only a
+    // registerWithRouter route registered through `router.access('readonly')`
+    // escapes it), which would make this data-serving GET
     // require a full admin login unlike every other read in this webapp.
     // /signalk/v1/api/* carries no such gate on GET -- only PUT/POST/DELETE
     // are restricted there -- so it matches the read-level access the rest
