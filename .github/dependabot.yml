@@ -3,14 +3,23 @@ version: 2
 updates:
   # One runtime dependency: the space-weather core, which is the parsers, the
   # products and the webapp page this plugin serves. A bump of it is a release
-  # of this plugin in all but name, so it gets a PR of its own, weekly, that
-  # can be read and merged on its own terms. The devDeps (typescript, vitest,
-  # the release tooling) stay grouped into a single monthly PR to keep the
-  # noise proportional to the size of the project.
+  # of this plugin in all but name, so it gets a PR of its own, checked every
+  # weekday, and is titled `fix(deps)`: release-please skips `chore`, and a
+  # core bump it skips is merged here and never shipped. The cooldown is for
+  # the devDeps (typescript, vitest, the release tooling), which stay grouped
+  # and `chore`. The core is excluded from it by name because Dependabot
+  # otherwise holds every new version back for three days.
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
+    cooldown:
+      default-days: 7
+      exclude: ['space-weather']
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
     open-pull-requests-limit: 3
     groups:
       space-weather:
