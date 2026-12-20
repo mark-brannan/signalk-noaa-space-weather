@@ -61,7 +61,7 @@
   "author": "mark-brannan",
   "license": "AGPL-3.0-or-later",
   "dependencies": {
-    "space-weather": "0.1.6"
+    "space-weather": "0.1.7"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
