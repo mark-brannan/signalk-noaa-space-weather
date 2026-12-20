@@ -18,7 +18,25 @@ permissions:
   actions: write
 
 jobs:
+  # First, so release-please reads the notes this writes. A failure here turns
+  # the run red and leaves terser notes; it never holds up a release.
+  notes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # the note goes in the merged pull request's body
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the last tag, and every commit since
+          persist-credentials: false
+      - run: node scripts/release-notes.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   release:
+    needs: notes
+    if: ${{ !cancelled() }}
     uses: mark-brannan/.github/.github/workflows/release-please.yml@main
     secrets:
       RELEASE_PLEASE_APP_CLIENT_ID: ${{ secrets.RELEASE_PLEASE_APP_CLIENT_ID }}
