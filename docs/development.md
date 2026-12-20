@@ -402,9 +402,17 @@ Never edit `package.json`'s version, `.release-please-manifest.json` or
 A merge to `main` updates a standing `chore: release` pull request — the bump
 and the changelog entry, assembled from Conventional Commit subjects since the
 last tag. **Merging that pull request is the release.** Work batches into it
-until you do; there is no timer and nothing decides on your behalf. Edit its
-CHANGELOG diff before merging when a release deserves notes written rather
-than assembled.
+until you do; there is no timer and nothing decides on your behalf.
+
+**The notes are written in pull requests, before the release.**
+`scripts/release-notes.mjs` runs ahead of release-please and puts each note
+where it reads one: the "Changelog line" of a pull request here, and, for a
+bump of the `space-weather` package, the "Changelog line" of every change in it
+that ships. A blank line falls back to the title, and a `none` in
+`space-weather` is left out. To reword a note, edit the
+`BEGIN_COMMIT_OVERRIDE` block in the merged pull request and re-run the Release
+workflow; editing the release pull request itself lasts only until the next
+merge.
 
 **Squash-merge it.** `main` requires signed commits and release-please's are
 unsigned; a squash replaces them with one commit signed by GitHub's key. A
