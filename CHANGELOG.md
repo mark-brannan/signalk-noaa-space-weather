@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 as read in [AGENTS.md](AGENTS.md): the version tracks what a boat owner can
 observe, so internal plumbing lands in a patch even when it adds something.
 
+## [0.30.13](https://github.com/mark-brannan/signalk-noaa-space-weather/compare/v0.30.12...v0.30.13) (2026-12-20)
+
+
+### Added
+
+* **map:** Stray straight lines at the edge of the great-circle map are gone. ([details](https://github.com/mark-brannan/space-weather/pull/52)) ([e5a0e95](https://github.com/mark-brannan/signalk-noaa-space-weather/commit/e5a0e954153141d0682674d6dea38dc6ede9ea6b))
+
+
+### Fixed
+
+* **alerts:** The strong-storm alert (G3 and above) is now published at `notifications.noaa.swpc.storm`. Anything watching the old path, `notifications.noaa.swpc.stormPlaceholder`, needs pointing at the new one; an alert still raised there is cleared after the upgrade. ([details](https://github.com/mark-brannan/space-weather/pull/42)) ([48765a2](https://github.com/mark-brannan/signalk-noaa-space-weather/commit/48765a2af6e194b53a13601718f7af23c9d8b3bf))
+* **deps:** The plugin installs exactly the space-weather version it was tested with, so the map page and the data behind it always match. ([22eea23](https://github.com/mark-brannan/signalk-noaa-space-weather/commit/22eea23aba4c8a527290e309c2781cc37624eb94))
+* **outlook27:** The 27-day outlook can now raise notifications. By default a forecast of G3 is silent, G4 shows a warning and G5 sounds an alarm; your own notification levels apply. ([details](https://github.com/mark-brannan/space-weather/pull/43)) ([48765a2](https://github.com/mark-brannan/signalk-noaa-space-weather/commit/48765a2af6e194b53a13601718f7af23c9d8b3bf))
+* **parse:** Internal: reading a storm level out of text can no longer be slowed down by unusual input. Nothing looks or behaves differently. ([details](https://github.com/mark-brannan/space-weather/pull/80)) ([5b76df9](https://github.com/mark-brannan/signalk-noaa-space-weather/commit/5b76df98e9d98b23ab05c3020bb2262cee8e9bbc))
+* **parse:** Solar wind Bz is published without rounding noise: -3 nT now reads `-3e-9`, not `-3.0000000000000004e-9`. ([details](https://github.com/mark-brannan/space-weather/pull/72)) ([5b76df9](https://github.com/mark-brannan/signalk-noaa-space-weather/commit/5b76df98e9d98b23ab05c3020bb2262cee8e9bbc))
+
 ## [0.30.12](https://github.com/mark-brannan/signalk-noaa-space-weather/compare/v0.30.11...v0.30.12) (2026-10-11)
 
 
