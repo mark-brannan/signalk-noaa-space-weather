@@ -39,7 +39,9 @@ export function changelogLine(body) {
   )
   if (!section) return null
   const line = section[1]
-    .replace(/<!--[\s\S]*?-->/g, '')
+    .split('<!--')
+    .map((part, i) => (i ? part.split('-->').slice(1).join('-->') : part))
+    .join('')
     .split('\n')
     .filter((l) => !/^\s*- \[[ x]\]/i.test(l))
     .join(' ')
