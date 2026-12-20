@@ -50,6 +50,9 @@ export function changelogLine(body) {
   return line || null
 }
 
+/** A change its author says no user can notice. */
+export const isNone = (line) => /^none\.?$/i.test(line ?? '')
+
 /** What npm publishes of the space-weather package: dist, built from src, and
  * public. A change to neither never reaches a user. */
 export const ships = (files) => files.some((f) => /^(src|public)\//.test(f))
@@ -80,7 +83,9 @@ function packageNotes(from, to) {
     const files = api(`${pull}/files?per_page=100`).map((f) => f.filename)
     if (!ships(files)) return []
     const { body, html_url } = api(pull)
-    const text = changelogLine(body) ?? change.text
+    const line = changelogLine(body)
+    if (isNone(line)) return []
+    const text = line ?? change.text
     return [`${change.prefix}: ${text} ([details](${html_url}))`]
   })
 }
@@ -105,7 +110,7 @@ function main() {
 
     const own = changelogLine(body)
     const notes = from && to && from !== to ? packageNotes(from, to) : []
-    if (change && own) notes.unshift(`${change.prefix}: ${own}`)
+    if (change && own && !isNone(own)) notes.unshift(`${change.prefix}: ${own}`)
     if (!notes.length) continue
 
     const block = overrideBlock(notes)

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   changelogLine,
+  isNone,
   numberOf,
   overrideBlock,
   parseSubject,
@@ -47,6 +48,13 @@ describe('parseSubject', () => {
     expect(parseSubject('chore(deps): bump space-weather (#373)')).toBeNull()
     expect(numberOf('chore(deps): bump space-weather (#373)')).toBe('373')
   })
+})
+
+it('takes "none" as no note, and a sentence that starts with it as one', () => {
+  expect(isNone('none')).toBe(true)
+  expect(isNone('None.')).toBe(true)
+  expect(isNone('None of the alerts sound twice.')).toBe(false)
+  expect(isNone(null)).toBe(false)
 })
 
 it('counts only what the package publishes as shipping', () => {
