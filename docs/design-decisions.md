@@ -1,6 +1,6 @@
 # Design decisions
 
-Settled arguments behind constraints named in [`CLAUDE.md`](../CLAUDE.md).
+Settled arguments behind constraints named in [`AGENTS.md`](../AGENTS.md).
 That file keeps the imperative and the issue number; the defence for each one
 — why the alternative was rejected, what it cost when it was tried — lives
 here instead, so it isn't reloaded into every session's context.
