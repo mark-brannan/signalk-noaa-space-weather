@@ -585,13 +585,13 @@ plus wherever the meter renders.
 The fixtures are the received messages. A `.b2f` file with a `wwv.txt` body, a
 subscription alert email, a Saildocs reply with whatever header it turns out to
 wear — dropped into `examples/` with a dated name, exactly as
-[CLAUDE.md](../CLAUDE.md) requires for a NOAA payload. The whole ingest path is
+[AGENTS.md](../AGENTS.md) requires for a NOAA payload. The whole ingest path is
 file-in, delta-out, so it tests offline by construction and the no-network rule
 holds untouched.
 
 ## The config surface, against CLAUDE.md's bar
 
-[CLAUDE.md](../CLAUDE.md#conventions): a setting has to be "a decision only the
+[AGENTS.md](../AGENTS.md#conventions): a setting has to be "a decision only the
 boat owner can make — one where a sensible default would be wrong for someone,
 and where they can tell the difference."
 

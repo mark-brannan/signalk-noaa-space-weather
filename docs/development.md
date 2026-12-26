@@ -1,7 +1,7 @@
 # Development environment
 
 How to run this plugin against a real Signal K server on this machine, and the
-two scripts that stand its webapp up without one. [`CLAUDE.md`](../CLAUDE.md)
+two scripts that stand its webapp up without one. [`AGENTS.md`](../AGENTS.md)
 keeps the handful of things that bite before you get this far — the shared
 servers and their lock files, the branch the dev server follows, the ports —
 and points here for the procedures.

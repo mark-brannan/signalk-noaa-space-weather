@@ -11,7 +11,7 @@ Two files, and they do not overlap:
 
 - **[README.md](README.md)** — what the plugin does, for the boat owner
   installing it.
-- **[CLAUDE.md](CLAUDE.md)** — what the codebase *is* and how to work here:
+- **[AGENTS.md](AGENTS.md)** — what the codebase *is* and how to work here:
   the architecture, the non-obvious constraints that will bite you (offline
   tests, NOAA changing payload shapes, notification loudness, the icon living
   in two places), and the conventions and pull request rules. **This is the
