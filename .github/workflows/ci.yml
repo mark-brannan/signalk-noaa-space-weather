@@ -64,6 +64,9 @@ jobs:
     with:
       build-command: npm run build
       test-command: npm test
+      # Replaces the test run on each leg, so the suite still runs once. plugin-ci
+      # uploads coverage/ in each leg's test-results artifact.
+      coverage-command: npm run coverage
       # Installs the packed plugin into a real server and starts it. 2.23.0 is
       # here deliberately: issue #1 was a load failure that only appears on
       # servers predating the esm-resolve fallback, so testing an older server
@@ -185,6 +188,20 @@ jobs:
       contents: read
       pull-requests: write
     uses: mark-brannan/.github/.github/workflows/complexity.yml@main
+
+  # Of the lines a pull request changes, the share the tests hit; the total's
+  # move against main's report at the merge base. A measurement, not a gate,
+  # so it stays out of ci-gate's needs.
+  coverage:
+    needs: plugin-ci
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    uses: mark-brannan/.github/.github/workflows/coverage.yml@main
+    with:
+      artifact: test-results-ubuntu-latest-node24
+      report: coverage/cobertura-coverage.xml
 
   # The single required status check, shared across repositories: the
   # `gate` job of mark-brannan/.github's reusable ci-gate workflow, which fails
